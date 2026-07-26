@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f7f3ec;
+  --bg-elevated: #ffffff;
+  --text: #14120f;
+  --text-muted: #5c574c;
+  --border: #e7e0d2;
+  --glass: rgba(255, 255, 255, 0.55);
+}
+
+.dark {
+  --bg: #14120f;
+  --bg-elevated: #1b1814;
+  --text: #f7f3ec;
+  --text-muted: #a89f8d;
+  --border: #2a2722;
+  --glass: rgba(27, 24, 20, 0.55);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(225, 169, 62, 0.35), transparent 40%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.border-hairline {
+  border-color: var(--border);
+}
+
+.bg-surface {
+  background: var(--bg);
+}
+
+.bg-surface-elevated {
+  background: var(--bg-elevated);
+}
+
+::selection {
+  background: rgba(225, 169, 62, 0.35);
+}

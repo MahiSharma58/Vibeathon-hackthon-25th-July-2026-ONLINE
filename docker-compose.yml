@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: intellidine
+      POSTGRES_PASSWORD: intellidine
+      POSTGRES_DB: intellidine
+    ports:
+      - "5432:5432"
+    volumes:
+      - intellidine_pgdata:/var/lib/postgresql/data
+
+volumes:
+  intellidine_pgdata:
