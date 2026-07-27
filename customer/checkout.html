@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IntelliDine AI Checkout — review your order, split the bill, track preparation in real time, and submit feedback.">
+<title>Your order — IntelliDine AI</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="container topnav-inner">
+    <a href="../index.html" class="brand"><span class="brand-mark"></span> IntelliDine</a>
+    <div class="chip chip-ok"><span class="chip-dot"></span>Table 8</div>
+    <a href="menu.html" class="btn btn-ghost btn-sm">← Back to menu</a>
+  </div>
+</nav>
+
+<div class="container" style="padding-top:26px; padding-bottom:70px; max-width:900px;">
+
+  <!-- ================= REVIEW STATE ================= -->
+  <div id="reviewState">
+    <div class="eyebrow">STEP 1 OF 2</div>
+    <h1 style="font-size:24px; margin:8px 0 22px;">Review your order</h1>
+
+    <div class="panel" style="padding:6px 20px; margin-bottom:20px;" id="reviewItems"></div>
+
+    <div class="panel" style="padding:20px; margin-bottom:20px;">
+      <h3 style="font-size:15px; margin-bottom:14px;">Split the bill</h3>
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <span class="text-dim" style="font-size:13px;">Split evenly across</span>
+        <div class="add-pill"><button class="qty-btn" onclick="changeSplit(-1)">−</button><span class="count" id="splitCount">1</span><button class="qty-btn" onclick="changeSplit(1)">+</button></div>
+        <span class="text-dim" style="font-size:13px;">guest(s)</span>
+      </div>
+      <p class="text-faint mono" style="font-size:12px; margin-top:12px;" id="splitPreview"></p>
+    </div>
+
+    <div class="panel" style="padding:20px; margin-bottom:24px;">
+      <div class="cart-row"><span>Subtotal</span><span id="rSubtotal">₹0</span></div>
+      <div class="cart-row"><span>Taxes (5%)</span><span id="rTax">₹0</span></div>
+      <div class="cart-row total"><span>Total</span><span id="rTotal">₹0</span></div>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="placeOrderBtn" type="button">Place order</button>
+  </div>
+
+  <!-- ================= TRACKING STATE ================= -->
+  <div id="trackState" style="display:none;">
+    <div class="eyebrow">CONNECTED ORDER FLOW</div>
+    <h1 style="font-size:24px; margin:8px 0 6px;">Order #<span id="orderId"></span> is on its way</h1>
+    <p class="text-dim" style="font-size:13.5px; margin-bottom:26px;">Watch it move through the kitchen in real time.</p>
+
+    <div class="panel" style="padding:24px 10px; margin-bottom:22px;">
+      <div class="order-flow" id="flowSteps"></div>
+    </div>
+
+    <div class="grid g-2" style="margin-bottom:22px;">
+      <div class="panel stat-card">
+        <div class="label">LIVE ESTIMATED WAIT</div>
+        <div class="value" id="waitVal" style="font-size:30px;">18 min</div>
+        <p class="text-faint" style="font-size:11.5px; margin-top:6px;">Updates automatically with kitchen load</p>
+      </div>
+      <div class="panel stat-card">
+        <div class="label">TABLE STATUS</div>
+        <div class="value" id="tableStatusValue" style="font-size:22px;">Table 13 · Seated</div>
+        <p class="text-faint" id="tableStatusSub" style="font-size:11.5px; margin-top:6px;">Waiter: Team</p>
+      </div>
+    </div>
+
+    <div class="panel" style="padding:20px; margin-bottom:22px;" id="complaintState">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <div>
+          <h3 style="font-size:15px;">Need help? Report an issue</h3>
+          <p class="text-faint" style="font-size:12px; margin-top:4px;">The manager sees every complaint in the live queue and can move it from submitted to resolved.</p>
+        </div>
+        <div class="chip chip-neutral"><span class="chip-dot"></span><span id="complaintTable">Table 8</span> · Order <span id="complaintOrderId">-</span></div>
+      </div>
+      <div class="grid g-2" style="margin-bottom:14px;">
+        <div class="field" style="margin-bottom:0;"><label>Issue type</label><select id="issueType"><option>Food problem</option><option>Order problem</option><option>Long waiting time</option><option>Table problem</option><option>Payment problem</option><option>Service problem</option><option>Other issue</option></select></div>
+        <div class="field" style="margin-bottom:0;"><label>Description</label><input id="issueDescription" type="text" placeholder="Describe the issue clearly"></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="submitComplaintBtn" type="button">Submit complaint</button>
+      <div class="hr" style="margin:18px 0;"></div>
+      <h4 style="font-size:13px; margin-bottom:10px;">Your complaint status</h4>
+      <div id="complaintList"></div>
+    </div>
+
+    <div class="panel-raised" style="padding:20px; margin-bottom:22px;" id="feedbackPanel">
+      <h3 style="font-size:15px; margin-bottom:10px;">How was everything?</h3>
+      <div style="display:flex; gap:8px; margin-bottom:14px;" id="stars">
+        <span data-star="1" style="cursor:pointer; font-size:22px;">☆</span>
+        <span data-star="2" style="cursor:pointer; font-size:22px;">☆</span>
+        <span data-star="3" style="cursor:pointer; font-size:22px;">☆</span>
+        <span data-star="4" style="cursor:pointer; font-size:22px;">☆</span>
+        <span data-star="5" style="cursor:pointer; font-size:22px;">☆</span>
+      </div>
+      <textarea placeholder="Anything we should know? (optional)" rows="3" style="width:100%; padding:12px; border-radius:10px; border:1px solid var(--hairline-strong); background:var(--surface-2); color:var(--ink); font-family:inherit; font-size:13px;"></textarea>
+      <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="toast('Thanks for the feedback!','It helps the kitchen improve, table by table.','⭐')">Submit feedback</button>
+    </div>
+
+    <button class="btn btn-ghost btn-block" id="startNewOrderBtn" type="button">Start a new order</button>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="menu.html" data-nav="menu.html"><span class="ic">🍽️</span>Menu</a>
+  <a href="checkout.html" class="active" data-nav="checkout.html"><span class="ic">🧾</span>Order</a>
+  <a href="../login.html"><span class="ic">🔁</span>Switch</a>
+</nav>
+
+<script src="../config.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="checkout.js"></script>
+</body>
+</html>

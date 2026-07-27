@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Access IntelliDine AI — log in as a customer, waiter, or manager to enter the connected restaurant.">
+<title>Access IntelliDine AI</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="container topnav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"></span> IntelliDine <span class="text-faint" style="font-weight:400;">AI</span></a>
+    <a href="index.html" class="btn btn-ghost btn-sm">← Back to overview</a>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <div class="auth-card glass">
+    <div class="auth-side">
+      <div class="eyebrow">ENTER THE CONNECTED RESTAURANT</div>
+      <h2 style="font-size:26px; margin:14px 0 8px;">Choose your role</h2>
+      <p class="text-dim" style="font-size:13.5px; margin-bottom:18px;">Each login lands in the correct panel only. Customers use name + mobile, waiters use name + mobile + password, and managers use email + password.</p>
+
+      <div class="role-pick" id="rolePick">
+        <button class="role-opt" type="button" data-role="customer">
+          <span class="ic">🍽️</span>
+          <b>Customer</b>
+          <span>Name + mobile + table QR</span>
+        </button>
+        <button class="role-opt" type="button" data-role="waiter">
+          <span class="ic">🧑‍🍳</span>
+          <b>Waiter</b>
+          <span>Name + mobile + password</span>
+        </button>
+        <button class="role-opt" type="button" data-role="manager">
+          <span class="ic">📊</span>
+          <b>Manager</b>
+          <span>Email + password</span>
+        </button>
+        <a class="role-opt" href="customer/menu.html">
+          <span class="ic">📱</span>
+          <b>QR Table Entry</b>
+          <span>Open the dining experience</span>
+        </a>
+      </div>
+
+      <div class="hr" style="margin:26px 0;"></div>
+
+      <form class="auth-form" id="customerForm" data-auth-form="customer">
+        <div class="field"><label>Name</label><input type="text" name="name" placeholder="Aarav Mehta" required></div>
+        <div class="field"><label>Mobile number</label><input type="tel" name="mobile" placeholder="9876543210" pattern="[0-9]{10}" required></div>
+        <div class="field"><label>Table QR / Table number</label><input type="text" name="table" placeholder="T-8 or 8" required></div>
+        <div class="field"><label>Dining note</label><input type="text" name="note" placeholder="Allergic to peanuts, prefers spicy dishes"></div>
+        <button class="btn btn-primary btn-block" type="submit">Enter as Customer</button>
+      </form>
+
+      <form class="auth-form" id="waiterForm" data-auth-form="waiter" style="display:none;">
+        <div class="field"><label>Name</label><input type="text" name="name" placeholder="Meera R." required></div>
+        <div class="field"><label>Mobile number</label><input type="tel" name="mobile" placeholder="9991112233" pattern="[0-9]{10}" required></div>
+        <div class="field"><label>Password</label><input type="password" name="password" placeholder="serve123" required></div>
+        <button class="btn btn-primary btn-block" type="submit">Enter as Waiter</button>
+      </form>
+
+      <form class="auth-form" id="managerForm" data-auth-form="manager" style="display:none;">
+        <div class="field"><label>Email</label><input type="email" name="email" placeholder="rohan@intellidine.ai" required></div>
+        <div class="field"><label>Password</label><input type="password" name="password" placeholder="owner123" required></div>
+        <button class="btn btn-primary btn-block" type="submit">Enter as Manager</button>
+      </form>
+
+      <p class="text-faint" style="font-size:11.5px; text-align:center; margin-top:14px;">Demo credentials are built into the frontend so the experience stays fully functional without a backend.</p>
+    </div>
+
+    <div class="auth-visual">
+      <div>
+        <div class="eyebrow">LIVE RESTAURANT FLOW</div>
+        <h3 style="font-size:19px; margin:12px 0 18px;">Customer → Waiter → Kitchen → Manager</h3>
+        <div class="flow-row">
+          <span class="fnode active">Customer</span><span class="arrow">→</span>
+          <span class="fnode">Waiter</span><span class="arrow">→</span>
+          <span class="fnode">Kitchen</span><span class="arrow">→</span>
+          <span class="fnode">Ready</span>
+        </div>
+        <p class="text-dim" style="font-size:13px; max-width:360px;">One table activity should ripple through every panel instantly. That is the core of IntelliDine AI.</p>
+      </div>
+      <div class="qr-block panel" style="background:rgba(20,17,15,0.5);">
+        <div class="qr"></div>
+        <div>
+          <div style="font-weight:600; font-size:13px;">Scan-to-order QR</div>
+          <div class="text-faint" style="font-size:11.5px;">Every table gets its own live menu link and order context.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const roleButtons = document.querySelectorAll('[data-role]');
+  const forms = document.querySelectorAll('[data-auth-form]');
+  const customerForm = document.getElementById('customerForm');
+  const waiterForm = document.getElementById('waiterForm');
+  const managerForm = document.getElementById('managerForm');
+  const nextParam = new URLSearchParams(location.search).get('next');
+
+  function showRole(role){
+    forms.forEach(form => form.style.display = form.dataset.authForm === role ? 'block' : 'none');
+    roleButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.role === role));
+  }
+
+  function parseTable(value){
+    const cleaned = String(value || '').trim().toUpperCase().replace(/TABLE|T-|T/,'').replace(/[^0-9]/g,'');
+    return Math.max(1, parseInt(cleaned || '8', 10));
+  }
+
+  roleButtons.forEach(button => button.addEventListener('click', () => showRole(button.dataset.role)));
+
+  customerForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const form = new FormData(customerForm);
+    const tableId = parseTable(form.get('table'));
+    ID.loginCustomer({
+      name: form.get('name'),
+      mobile: form.get('mobile'),
+      tableId,
+      qr: `T-${tableId}`,
+    });
+    toast('Welcome to IntelliDine', `Table ${tableId} is now connected for ${form.get('name')}.`, '🍽️');
+    const target = nextParam && nextParam.includes('customer/') ? nextParam : 'customer/menu.html';
+    location.href = target;
+  });
+
+  waiterForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const form = new FormData(waiterForm);
+    const session = ID.loginWaiter({
+      name: form.get('name'),
+      mobile: form.get('mobile'),
+      password: form.get('password'),
+    });
+    if(!session){
+      toast('Login failed', 'Check the waiter name, mobile number, and password.', '⚠️');
+      return;
+    }
+    toast('Waiter access granted', `Welcome ${session.name}.`, '🧑‍🍳');
+    const target = nextParam && nextParam.includes('waiter/') ? nextParam : 'waiter/dashboard.html';
+    location.href = target;
+  });
+
+  managerForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const form = new FormData(managerForm);
+    const session = ID.loginManager({
+      email: form.get('email'),
+      password: form.get('password'),
+    });
+    if(!session){
+      toast('Login failed', 'Check the manager email and password.', '⚠️');
+      return;
+    }
+    toast('Manager access granted', `Welcome ${session.name}.`, '📊');
+    const target = nextParam && (nextParam.includes('manager/') || nextParam.includes('kitchen/')) ? nextParam : 'manager/dashboard.html';
+    location.href = target;
+  });
+
+  showRole('customer');
+</script>
+</body>
+</html>

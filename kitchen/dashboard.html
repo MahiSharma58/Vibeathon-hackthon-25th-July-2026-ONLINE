@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IntelliDine AI Kitchen Display System — live ticket queue with priority ranking and SLA monitoring.">
+<title>Kitchen Display — IntelliDine AI</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-mark"></span> IntelliDine</div>
+    <div class="role-badge">
+      <div class="avatar">🔥</div>
+      <div class="who"><b>Main Kitchen</b>Grill & Sauté Station</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Kitchen</div>
+      <div class="nav-item active"><span class="ic">📋</span>Ticket Queue</div>
+      <div class="nav-item"><span class="ic">📦</span>Stock Alerts</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Switch role</div>
+      <a class="nav-item" href="../customer/menu.html"><span class="ic">🍽️</span>Customer</a>
+      <a class="nav-item" href="../waiter/dashboard.html"><span class="ic">🧑‍🍳</span>Waiter</a>
+    </div>
+    <div class="sidebar-foot">
+      <a href="../login.html" class="nav-item" onclick="if(window.ID)ID.logout()"><span class="ic">↩</span>Log out</a>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <div class="topbar">
+      <div>
+        <h1>Ticket Queue</h1>
+        <div class="sub" id="clock">7 TICKETS ACTIVE · KITCHEN LOAD: HIGH</div>
+      </div>
+      <div class="chip chip-crit"><span class="chip-dot"></span>1 delayed ticket</div>
+    </div>
+
+    <div class="page">
+      <div class="kds-alert reveal in">
+        <span style="font-size:18px;">⚠️</span>
+        <div>
+          <b style="font-size:13.5px;">Table 6 is 4 minutes past SLA</b>
+          <p class="text-dim" style="font-size:12.5px; margin-top:2px;">Hakka Noodles + Golden Dragon Rolls — recommend moving to the front of the wok station.</p>
+        </div>
+      </div>
+      <div class="kds-alert warn reveal in">
+        <span style="font-size:18px;">📦</span>
+        <div>
+          <b style="font-size:13.5px;">Prawns nearly out</b>
+          <p class="text-dim" style="font-size:12.5px; margin-top:2px;">Only enough for ~2 more Tandoori Prawns orders — consider 86-ing after these.</p>
+        </div>
+      </div>
+
+      <div class="kds-cols" id="kdsCols"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../config.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="kitchen.js"></script>
+</body>
+</html>

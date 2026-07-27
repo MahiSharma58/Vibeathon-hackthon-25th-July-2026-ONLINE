@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IntelliDine AI Manager Dashboard — complete restaurant overview with AI copilot, analytics, inventory, and complaint management.">
+<title>Manager Overview — IntelliDine AI</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-mark"></span> IntelliDine</div>
+    <div class="role-badge">
+      <div class="avatar">📊</div>
+      <div class="who"><b>Rohan Verma</b>Owner · Bandra outlet</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Command center</div>
+      <div class="nav-item active" data-tab-nav="overview"><span class="ic">🏠</span>Overview</div>
+      <div class="nav-item" data-tab-nav="inventory"><span class="ic">📦</span>Inventory</div>
+      <div class="nav-item" data-tab-nav="analytics"><span class="ic">📈</span>Analytics</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Switch role</div>
+      <a class="nav-item" href="../customer/menu.html"><span class="ic">🍽️</span>Customer</a>
+      <a class="nav-item" href="../waiter/dashboard.html"><span class="ic">🧑‍🍳</span>Waiter</a>
+      <a class="nav-item" href="../kitchen/dashboard.html"><span class="ic">🔥</span>Kitchen</a>
+    </div>
+    <div class="sidebar-foot">
+      <a href="../login.html" class="nav-item" onclick="if(window.ID)ID.logout()"><span class="ic">↩</span>Log out</a>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <div class="topbar">
+      <div>
+        <h1>Restaurant Overview</h1>
+        <div class="sub">SATURDAY, PEAK SERVICE · 8:04 PM</div>
+      </div>
+      <div class="chip chip-ok"><span class="chip-dot"></span>Live</div>
+    </div>
+
+    <div class="page">
+      <div class="tabs" data-tabs="mgr">
+        <div class="tab active" data-tab="overview">Overview</div>
+        <div class="tab" data-tab="inventory">Inventory</div>
+        <div class="tab" data-tab="analytics">Analytics</div>
+      </div>
+
+      <!-- ============ OVERVIEW ============ -->
+      <div data-pane-group="mgr" data-pane="overview" class="active">
+        <div class="grid g-4" style="margin-bottom:20px;">
+          <div class="panel stat-card"><div class="label">LIVE REVENUE TONIGHT</div><div class="value" id="managerRevenue">₹68,400</div><div class="delta up" id="managerRevenueDelta">▲ 12% vs last Saturday</div></div>
+          <div class="panel stat-card"><div class="label">ACTIVE ORDERS</div><div class="value" id="managerOrders">23</div><div class="delta up" id="managerOrdersDelta">▲ 6 in the last hour</div></div>
+          <div class="panel stat-card"><div class="label">TABLE OCCUPANCY</div><div class="value" id="managerOccupancy">73%</div><div class="delta down" id="managerOccupancyDelta">▼ 3 tables free</div></div>
+          <div class="panel stat-card"><div class="label">AVG WAIT TIME</div><div class="value" id="managerWait">14 min</div><div class="delta up" id="managerWaitDelta">▲ 2 min vs 30 min ago</div></div>
+        </div>
+
+        <!-- QR Code Generation Section -->
+        <div class="panel" style="padding:20px; margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3 style="font-size:15px;">QR Code Generator</h3>
+            <span class="text-faint" style="font-size:12px;">Generate table-specific QR codes for customers</span>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <div class="field" style="margin-bottom:0; min-width:200px;">
+              <label>Select Table</label>
+              <select id="qrTableSelect">
+                <option value="1">Table 1</option>
+                <option value="2">Table 2</option>
+                <option value="3">Table 3</option>
+                <option value="4">Table 4</option>
+                <option value="5">Table 5</option>
+                <option value="6">Table 6</option>
+                <option value="7">Table 7</option>
+                <option value="8">Table 8</option>
+                <option value="9">Table 9</option>
+                <option value="10">Table 10</option>
+                <option value="11">Table 11</option>
+                <option value="12">Table 12</option>
+                <option value="13">Table 13</option>
+                <option value="14">Table 14</option>
+                <option value="15">Table 15</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="generateQRCode()">Generate QR Code</button>
+          </div>
+          <div id="qrCodeDisplay" style="margin-top:16px; display:none; text-align:center; padding:20px; background:var(--surface-2); border-radius:12px;">
+            <div id="qrCodeCanvas" style="margin-bottom:12px;"></div>
+            <div class="text-faint" style="font-size:12px;">Scan to access Table <span id="qrTableNumber">-</span> menu</div>
+            <button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="printQRCode()">Print QR Code</button>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:16px; margin-bottom:20px;">
+          <div class="pulse-wrap">
+            <canvas data-pulse data-accent="#E4652F" height="120" style="height:120px;"></canvas>
+          </div>
+          <div class="pulse-legend" style="margin-top:10px;">
+            <span><i style="background:var(--ember);"></i>Order activity</span>
+            <span><i style="background:var(--ai);"></i>AI prediction layer</span>
+            <span><i style="background:var(--ink-faint);"></i>Station checkpoints</span>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns:1.3fr 1fr; align-items:start;">
+          <div class="copilot-card panel">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+              <div class="chip chip-ai"><span class="chip-dot"></span>AI OPERATIONAL COPILOT</div>
+            </div>
+            <div id="copilotList"></div>
+          </div>
+
+          <div class="panel" style="padding:20px;">
+            <h4 style="font-size:13px; margin-bottom:14px;">Kitchen load & satisfaction</h4>
+            <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
+              <div><div class="text-faint mono" style="font-size:10.5px;">KITCHEN LOAD</div><div style="font-size:20px; font-weight:600; color:var(--warn);">High</div></div>
+              <div><div class="text-faint mono" style="font-size:10.5px;">CSAT (TODAY)</div><div style="font-size:20px; font-weight:600; color:var(--ok);">4.6 / 5</div></div>
+            </div>
+            <div class="hr" style="margin-bottom:16px;"></div>
+            <h4 style="font-size:13px; margin-bottom:10px;">Busiest dishes tonight</h4>
+            <div id="miniDishRank"></div>
+          </div>
+        </div>
+
+        <div class="grid g-2" style="margin-top:20px; align-items:start;">
+          <div class="panel chart-box">
+            <h4>Table activity</h4>
+            <div class="sub">Occupancy, cleaning, and wait states across the floor</div>
+            <div id="tableBoard"></div>
+          </div>
+          <div class="panel chart-box">
+            <h4>Live activity feed</h4>
+            <div class="sub">What is happening across the restaurant right now</div>
+            <div id="activityFeed"></div>
+          </div>
+        </div>
+
+        <!-- Staff Activity Section -->
+        <div class="panel chart-box" style="margin-top:20px;">
+          <h4>Staff Activity</h4>
+          <div class="sub">Real-time waiter and kitchen performance</div>
+          <div class="grid g-3" style="margin-top:14px;">
+            <div class="panel" style="padding:14px; background:var(--surface-2);">
+              <div class="text-faint mono" style="font-size:10.5px;">ACTIVE WAITERS</div>
+              <div style="font-size:22px; font-weight:600; color:var(--ok);">3</div>
+              <div class="text-faint" style="font-size:11px; margin-top:4px;">All on shift</div>
+            </div>
+            <div class="panel" style="padding:14px; background:var(--surface-2);">
+              <div class="text-faint mono" style="font-size:10.5px;">TABLES ASSIGNED</div>
+              <div style="font-size:22px; font-weight:600; color:var(--warn);">11</div>
+              <div class="text-faint" style="font-size:11px; margin-top:4px;">Across 3 sections</div>
+            </div>
+            <div class="panel" style="padding:14px; background:var(--surface-2);">
+              <div class="text-faint mono" style="font-size:10.5px;">KITCHEN LOAD</div>
+              <div style="font-size:22px; font-weight:600; color:var(--crit);">HIGH</div>
+              <div class="text-faint" style="font-size:11px; margin-top:4px;">7 tickets active</div>
+            </div>
+          </div>
+          <div id="staffActivityList" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="panel chart-box" style="margin-top:20px;">
+          <h4>Customer complaints</h4>
+          <div class="sub">Review, prioritize, reply, and resolve support issues</div>
+          <div id="complaintBoard"></div>
+        </div>
+      </div>
+
+      <!-- ============ INVENTORY ============ -->
+      <div data-pane-group="mgr" data-pane="inventory">
+        <div class="panel" style="padding:8px 20px; margin-bottom:20px;">
+          <h3 style="font-size:15px; padding-top:14px;">Predictive inventory</h3>
+          <p class="text-faint" style="font-size:12px; margin-bottom:6px;">Depletion times are forecast from tonight's order pace, not a static reorder point.</p>
+          <div id="inventoryList"></div>
+        </div>
+      </div>
+
+      <!-- ============ ANALYTICS ============ -->
+      <div data-pane-group="mgr" data-pane="analytics">
+        <div class="grid g-2" style="margin-bottom:18px;">
+          <div class="chart-box panel">
+            <h4>Peak-hour traffic</h4>
+            <div class="sub">Orders placed per hour, today</div>
+            <canvas id="chartPeak" height="180"></canvas>
+          </div>
+          <div class="chart-box panel">
+            <h4>Revenue — last 7 days</h4>
+            <div class="sub">Answers: are we trending up going into the weekend?</div>
+            <canvas id="chartRevenue" height="180"></canvas>
+          </div>
+        </div>
+        <div class="panel chart-box">
+          <h4>Busiest dishes this week</h4>
+          <div class="sub">Answers: what should the kitchen always have ready?</div>
+          <div id="dishRankFull"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../config.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="manager.js"></script>
+</body>
+</html>

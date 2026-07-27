@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IntelliDine AI — the AI-powered restaurant operating system connecting customers, waiters, chefs, and owners in one intelligent ecosystem.">
+<title>IntelliDine AI — Your kitchen, five minutes into the future.</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="container topnav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"></span> IntelliDine <span class="text-faint" style="font-weight:400;">AI</span></a>
+    <div class="topnav-links">
+      <a href="#platform">Platform</a>
+      <a href="#roles">Roles</a>
+      <a href="#wow">Why it wins</a>
+      <a href="#ai">AI layer</a>
+    </div>
+    <a href="login.html" class="btn btn-primary btn-sm">Launch demo</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow hero-kicker">RESTAURANT OPERATING SYSTEM</div>
+      <h1>Your kitchen, <em>five minutes</em> into the future.</h1>
+      <p class="lede">IntelliDine AI connects customers, waiters, chefs, and owners in one living system — predicting the rush, the shortage, and the delay before any of them happen.</p>
+      <div class="hero-cta">
+        <a href="login.html" class="btn btn-primary">Enter the command center</a>
+        <a href="#platform" class="btn btn-ghost">See how it connects ↓</a>
+      </div>
+      <div class="hero-proof">
+        <div><b>4 roles</b>one connected workflow</div>
+        <div><b>32%</b>average wait-time reduction</div>
+        <div><b>&lt;9s</b>AI recommendation latency</div>
+        <div><b>24/7</b>predictive inventory watch</div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="cc-frame glass">
+        <div class="cc-topbar">
+          <div class="cc-dots"><i></i><i></i><i></i></div>
+          <div class="cc-title">RESTAURANT PULSE — LIVE</div>
+          <div class="chip chip-ok"><span class="chip-dot"></span>ONLINE</div>
+        </div>
+
+        <div class="pulse-wrap" style="margin-bottom:12px;">
+          <canvas data-pulse data-accent="#E4652F" height="130" style="height:130px;"></canvas>
+        </div>
+
+        <div class="cc-body">
+          <div class="cc-card">
+            <h4>Live Table Map</h4>
+            <div class="table-map">
+              <div class="tmap-cell occ">T2<span class="pip"></span></div>
+              <div class="tmap-cell free">T5</div>
+              <div class="tmap-cell wait">T4<span class="pip"></span></div>
+              <div class="tmap-cell occ">T6</div>
+              <div class="tmap-cell occ">T8</div>
+              <div class="tmap-cell free">T7</div>
+              <div class="tmap-cell occ">T10</div>
+              <div class="tmap-cell wait">T11<span class="pip"></span></div>
+            </div>
+            <div class="hr" style="margin:14px 0;"></div>
+            <h4>Order Flow — #K-241</h4>
+            <div class="flow-row">
+              <span class="fnode">Customer</span><span class="arrow">→</span>
+              <span class="fnode">Waiter</span><span class="arrow">→</span>
+              <span class="fnode active">Kitchen</span><span class="arrow">→</span>
+              <span class="fnode">Ready</span><span class="arrow">→</span>
+              <span class="fnode">Served</span>
+            </div>
+          </div>
+
+          <div class="cc-card">
+            <h4>AI Insights</h4>
+            <div class="ai-insight-mini">
+              <div class="dotcol">✦</div>
+              <p><b>Paneer Tikka</b> demand +32% expected, 7–9 PM</p>
+            </div>
+            <div class="ai-insight-mini">
+              <div class="dotcol">✦</div>
+              <p><b>Prawns</b> stock critical — 6 orders left</p>
+            </div>
+            <div class="ai-insight-mini">
+              <div class="dotcol">✦</div>
+              <p>Table <b>6</b> ticket past SLA by 4 min</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CONNECTED PLATFORM ============ -->
+<section class="section" id="platform">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">ONE ORDER, ONE SYSTEM</div>
+      <h2>Not four apps stitched together. One nervous system.</h2>
+      <p>The same order updates in real time across every screen in the building — worded for the person reading it, not for the database underneath.</p>
+    </div>
+    <div class="grid g-4 reveal">
+      <div class="panel stat-card">
+        <div class="label">CUSTOMER SEES</div>
+        <div class="value" style="font-size:19px;">"Order received"</div>
+        <p class="text-faint" style="font-size:12px; margin-top:8px;">Confirmation the moment it's placed</p>
+      </div>
+      <div class="panel stat-card">
+        <div class="label">WAITER SEES</div>
+        <div class="value" style="font-size:19px;">"Table 12 confirmed"</div>
+        <p class="text-faint" style="font-size:12px; margin-top:8px;">Instantly routed to the right server</p>
+      </div>
+      <div class="panel stat-card">
+        <div class="label">KITCHEN SEES</div>
+        <div class="value" style="font-size:19px; color:var(--crit);">"New — Priority High"</div>
+        <p class="text-faint" style="font-size:12px; margin-top:8px;">Ranked against everything else cooking</p>
+      </div>
+      <div class="panel stat-card">
+        <div class="label">MANAGER SEES</div>
+        <div class="value" style="font-size:19px; color:var(--ai);">"Volume +18%"</div>
+        <p class="text-faint" style="font-size:12px; margin-top:8px;">Rolled straight into tonight's analytics</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROLE-BASED EXPERIENCE ============ -->
+<section class="section" id="roles">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">BUILT FOR EVERY SEAT IN THE HOUSE</div>
+      <h2>Four roles. Four screens. One restaurant.</h2>
+      <p>Each role gets exactly what it needs to move faster — nothing borrowed from a generic admin panel.</p>
+    </div>
+
+    <div class="feature-role-tabs reveal">
+      <div class="role-tab active" data-role="customer">Customer</div>
+      <div class="role-tab" data-role="waiter">Waiter</div>
+      <div class="role-tab" data-role="kitchen">Kitchen</div>
+      <div class="role-tab" data-role="manager">Owner / Manager</div>
+    </div>
+
+    <div class="role-pane active g-3 grid" data-role-pane="customer">
+      <div class="panel stat-card"><div class="label">01</div><div style="font-size:15px;font-weight:600;margin-top:8px;">QR digital menu</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">Categories, allergens, spice level and live dish availability at a glance.</p></div>
+      <div class="panel stat-card"><div class="label">02</div><div style="font-size:15px;font-weight:600;margin-top:8px;">AI recommendations</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">Matched to taste, budget and diet — with the reasoning shown, not hidden.</p></div>
+      <div class="panel stat-card"><div class="label">03</div><div style="font-size:15px;font-weight:600;margin-top:8px;">Live order tracking</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">Watch the order move from kitchen to table, plus live wait time and split billing.</p></div>
+    </div>
+    <div class="role-pane g-3 grid" data-role-pane="waiter">
+      <div class="panel stat-card"><div class="label">01</div><div style="font-size:15px;font-weight:600;margin-top:8px;">Assigned tables</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">A live map of every table in your section, colour-coded by status.</p></div>
+      <div class="panel stat-card"><div class="label">02</div><div style="font-size:15px;font-weight:600;margin-top:8px;">Guest requests</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">Water refills, bill requests, and delay flags land in one queue.</p></div>
+      <div class="panel stat-card"><div class="label">03</div><div style="font-size:15px;font-weight:600;margin-top:8px;">Order status</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">Know exactly what's cooking, what's delayed, and what's ready to run.</p></div>
+    </div>
+    <div class="role-pane g-3 grid" data-role-pane="kitchen">
+      <div class="panel stat-card"><div class="label">01</div><div style="font-size:15px;font-weight:600;margin-top:8px;">Live ticket queue</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">New → Preparing → Delayed → Ready, built to be read from across the pass.</p></div>
+      <div class="panel stat-card"><div class="label">02</div><div style="font-size:15px;font-weight:600;margin-top:8px;">Priority ranking</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">Every ticket ranked by SLA risk, not just order time.</p></div>
+      <div class="panel stat-card"><div class="label">03</div><div style="font-size:15px;font-weight:600;margin-top:8px;">Stock alerts</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">86 a dish the moment an ingredient runs out — before a guest orders it.</p></div>
+    </div>
+    <div class="role-pane g-3 grid" data-role-pane="manager">
+      <div class="panel stat-card"><div class="label">01</div><div style="font-size:15px;font-weight:600;margin-top:8px;">Live restaurant overview</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">Revenue, tables, kitchen load and satisfaction in a single view.</p></div>
+      <div class="panel stat-card"><div class="label">02</div><div style="font-size:15px;font-weight:600;margin-top:8px;">AI operational copilot</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">Short, actionable insights — not a chatbot you have to interrogate.</p></div>
+      <div class="panel stat-card"><div class="label">03</div><div style="font-size:15px;font-weight:600;margin-top:8px;">Predictive inventory</div><p class="text-faint" style="font-size:12.5px;margin-top:6px;">See a shortage before it happens, with a suggested action attached.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WOW MOMENTS ============ -->
+<section class="section" id="wow">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">WHAT MAKES IT DIFFERENT</div>
+      <h2>Five moments no ordering app has.</h2>
+      <p>IntelliDine isn't a digital menu — it's the intelligence layer underneath the whole restaurant.</p>
+    </div>
+    <div class="wow-grid reveal">
+      <div class="panel-raised wow-card">
+        <div class="icon chip-ai" style="background:var(--ai-soft); color:var(--ai);">💓</div>
+        <span class="num">01</span>
+        <h3>The Restaurant Pulse</h3>
+        <p>A live waveform of everything happening right now — orders, tables, kitchen load — so the whole floor is readable at a glance.</p>
+      </div>
+      <div class="panel-raised wow-card">
+        <div class="icon" style="background:var(--ai-soft); color:var(--ai);">🧠</div>
+        <span class="num">02</span>
+        <h3>AI Operational Copilot</h3>
+        <p>The system spots a problem — a demand spike, a slipping ticket — and hands the manager a specific next action.</p>
+      </div>
+      <div class="panel-raised wow-card">
+        <div class="icon" style="background:var(--ember-soft); color:var(--ember);">🔗</div>
+        <span class="num">03</span>
+        <h3>Connected Order Flow</h3>
+        <p>Watch one order move, visibly, from Customer → Waiter → Kitchen → Ready → Completed. Nothing disappears into a black box.</p>
+      </div>
+      <div class="panel-raised wow-card">
+        <div class="icon" style="background:var(--warn-soft); color:var(--warn);">📦</div>
+        <span class="num">04</span>
+        <h3>Predictive Inventory</h3>
+        <p>"Tomatoes deplete tonight at 9:40 PM" — a warning delivered hours before the shortage, not after the complaint.</p>
+      </div>
+      <div class="panel-raised wow-card">
+        <div class="icon" style="background:var(--ok-soft); color:var(--ok);">⏱️</div>
+        <span class="num">05</span>
+        <h3>Dynamic Wait Time</h3>
+        <p>Wait estimates that move with real kitchen load and table turnover — never a static number pulled from nowhere.</p>
+      </div>
+      <div class="panel-raised wow-card">
+        <div class="icon" style="background:var(--crit-soft); color:var(--crit);">🍽️</div>
+        <span class="num">06</span>
+        <h3>Delicious, not decorative</h3>
+        <p>Menus designed to sell the dish — spice level, allergens and prep time surfaced without burying the food itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI LAYER ============ -->
+<section class="section" id="ai">
+  <div class="container">
+    <div class="grid" style="grid-template-columns:1fr 1fr; gap:50px; align-items:center;">
+      <div class="reveal">
+        <div class="eyebrow">THE INTELLIGENCE LAYER</div>
+        <h2 style="font-size:clamp(24px,3vw,36px); margin:14px 0 16px;">AI that acts like a sous-chef, not a chatbot.</h2>
+        <p class="text-dim" style="margin-bottom:22px;">Every prediction ships with its reasoning attached — what it's based on, and what to do about it.</p>
+        <ul style="display:flex; flex-direction:column; gap:14px;">
+          <li style="display:flex; gap:12px;"><span class="chip chip-ai" style="flex-shrink:0;">✦</span><span class="text-dim" style="font-size:13.5px;">Personalised food recommendations, matched on taste, diet and budget</span></li>
+          <li style="display:flex; gap:12px;"><span class="chip chip-ai" style="flex-shrink:0;">✦</span><span class="text-dim" style="font-size:13.5px;">Demand forecasting per dish, per hour</span></li>
+          <li style="display:flex; gap:12px;"><span class="chip chip-ai" style="flex-shrink:0;">✦</span><span class="text-dim" style="font-size:13.5px;">Inventory depletion prediction, with expiry risk flagged early</span></li>
+          <li style="display:flex; gap:12px;"><span class="chip chip-ai" style="flex-shrink:0;">✦</span><span class="text-dim" style="font-size:13.5px;">Dynamic wait-time estimation from live kitchen and table load</span></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="ai-reco panel">
+          <div class="ai-reco-head">
+            <div class="ic">✦</div>
+            <div><div style="font-weight:600; font-size:14px;">AI recommends: Truffle Mushroom Risotto</div><div class="text-faint" style="font-size:11.5px;">Based on your preferences and tonight's kitchen availability</div></div>
+          </div>
+          <div class="ai-reason-grid">
+            <div class="ai-reason"><div class="k">Budget</div><div class="v">Match</div></div>
+            <div class="ai-reason"><div class="k">Taste</div><div class="v">94%</div></div>
+            <div class="ai-reason"><div class="k">Diet</div><div class="v">Veg-safe</div></div>
+            <div class="ai-reason"><div class="k">Ready in</div><div class="v">18 min</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING CTA ============ -->
+<section class="pulse-cta">
+  <div class="container reveal">
+    <div class="eyebrow" style="justify-content:center;">READY WHEN YOU ARE</div>
+    <h2>Step into the command center.</h2>
+    <p style="margin-left:auto;margin-right:auto;">Try it as a customer, a waiter, a chef, or the owner — the same living restaurant, four different views.</p>
+    <a href="login.html" class="btn btn-primary">Enter the demo</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div class="brand" style="font-size:15px;"><span class="brand-mark" style="width:22px;height:22px;"></span> IntelliDine AI</div>
+    <div class="text-faint">Built for VibeAthon 6.0 — the intelligence layer for restaurants.</div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.querySelectorAll(".role-tab").forEach(tab=>{
+    tab.addEventListener("click", ()=>{
+      document.querySelectorAll(".role-tab").forEach(t=>t.classList.remove("active"));
+      tab.classList.add("active");
+      document.querySelectorAll("[data-role-pane]").forEach(p=>{
+        p.classList.toggle("active", p.dataset.rolePane===tab.dataset.role);
+      });
+    });
+  });
+</script>
+</body>
+</html>

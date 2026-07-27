@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IntelliDine AI Waiter Dashboard — manage assigned tables, guest requests, and real-time order status.">
+<title>Waiter — IntelliDine AI</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-mark"></span> IntelliDine</div>
+    <div class="role-badge">
+      <div class="avatar">🧑‍🍳</div>
+      <div class="who"><b>Meera R.</b>Waiter · Floor 1</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Floor</div>
+      <div class="nav-item active" data-waiter-tab="tables"><span class="ic">🪑</span>My Tables</div>
+      <div class="nav-item" data-waiter-tab="requests"><span class="ic">🔔</span>Requests</div>
+      <div class="nav-item" data-waiter-tab="orders"><span class="ic">🧾</span>Order Status</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Switch role</div>
+      <a class="nav-item" href="../customer/menu.html"><span class="ic">🍽️</span>Customer</a>
+      <a class="nav-item" href="../manager/dashboard.html"><span class="ic">📊</span>Manager</a>
+    </div>
+    <div class="sidebar-foot">
+      <a href="../login.html" class="nav-item" onclick="if(window.ID)ID.logout()"><span class="ic">↩</span>Log out</a>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <div class="topbar">
+      <div>
+        <h1>My Tables</h1>
+        <div class="sub">SECTION A–C · 5 TABLES OCCUPIED · 2 NEED ATTENTION</div>
+      </div>
+      <div class="chip chip-ok"><span class="chip-dot"></span>On shift · 7:00 PM–close</div>
+    </div>
+
+    <div class="page">
+      <div class="pulse-wrap panel" style="margin-bottom:22px; padding:14px;">
+        <canvas data-pulse data-accent="#E4652F" height="90" style="height:90px;"></canvas>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.5fr 1fr; align-items:start;">
+        <div>
+          <h3 style="font-size:15px; margin-bottom:14px;">Assigned tables</h3>
+          <div class="table-grid" id="waiterTables"></div>
+        </div>
+
+        <div>
+          <h3 style="font-size:15px; margin-bottom:14px;">Guest requests</h3>
+          <div class="panel" id="requestList"></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:15px; margin:30px 0 14px;">Order status for your tables</h3>
+      <div class="panel" style="padding:6px 20px;" id="orderStatusList"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../config.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="waiter.js"></script>
+</body>
+</html>
